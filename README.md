@@ -86,5 +86,5 @@ node run.js path/to/OEUKB_SITSUT.ino.bin 15 14
 
 ## License
 
-Copyright (C) 2026 Kerem Gürevin. GNU General Public License, version 2 or (at your option) any
-later version. See [LICENSE](LICENSE). Versions published before this change were under MIT.
+Copyright (C) 2026 Kerem Gürevin. GNU General Public License, version 2. See
+[LICENSE](LICENSE). Versions published before this change were under MIT.
