@@ -1,0 +1,62 @@
+name: Simulation tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CORE: rp2040:rp2040
+  CORE_VERSION: 6.5.0
+  CORE_INDEX: https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json
+
+jobs:
+  algorithm:
+    name: Algorithm and protocol (desktop)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run
+        working-directory: test
+        run: |
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror -Istub test_core.cpp ../OEUKB_SITSUT/src/ek7/*.cpp -o t
+          ./t
+
+  firmware:
+    name: Compiled firmware (emulated Pico)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: arduino/setup-arduino-cli@v2
+      - uses: actions/cache@v4
+        with:
+          path: ~/.arduino15
+          key: arduino-${{ env.CORE_VERSION }}
+
+      - name: Install the Pico core and libraries
+        run: |
+          arduino-cli core update-index --additional-urls "$CORE_INDEX"
+          arduino-cli core install "$CORE@$CORE_VERSION" --additional-urls "$CORE_INDEX"
+          arduino-cli lib install "Adafruit BME280 Library" "Adafruit Unified Sensor" "MPU6050"
+
+      # Test pins and 50 MHz are for the emulator only. Do not flash this build.
+      - name: Compile
+        run: |
+          arduino-cli compile --additional-urls "$CORE_INDEX" \
+            --fqbn "$CORE:rpipico:freq=50" --build-path "$RUNNER_TEMP/firmware" \
+            --build-property "compiler.cpp.extra_flags=-DPYRO_ANA=14 -DPYRO_SURUKLENME=15" \
+            OEUKB_SITSUT
+
+      - name: Run SİT and SUT on the emulator
+        working-directory: test/emulator
+        run: |
+          npm install --no-audit --no-fund
+          node run.js "$RUNNER_TEMP/firmware/OEUKB_SITSUT.ino.bin" 15 14

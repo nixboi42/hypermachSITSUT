@@ -1,0 +1,8 @@
+{
+  "name": "oeukb-bench",
+  "private": true,
+  "license": "GPL-2.0-or-later",
+  "type": "module",
+  "scripts": { "test": "node run.js" },
+  "dependencies": { "rp2040js": "1.4.4" }
+}
