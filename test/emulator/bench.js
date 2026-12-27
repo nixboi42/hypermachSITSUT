@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Kerem Gürevin
 // Virtual test bench: runs the compiled firmware (.bin) on an emulated RP2040 with an
-// MPU6050 and a BME280 on I2C0, the Ek-7 test device on UART0, and the pyro pins watched.
+// MPU6050 and a BME280 on I2C0, the TEKNOFEST test device on UART0, and the pyro pins watched.
 import fs from 'node:fs';
 import { GPIOPinState, RP2040 } from 'rp2040js';
 
@@ -85,7 +85,7 @@ export class Bme280 extends Registers {
   }
 }
 
-// ---- Ek-7 packets, written independently of the firmware ------------------------------
+// ---- Test packets, written independently of the firmware ------------------------------
 
 const sum = (b) => b.reduce((s, v) => (s + v) & 255, 0);
 

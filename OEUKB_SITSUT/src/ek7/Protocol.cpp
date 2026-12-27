@@ -25,7 +25,7 @@ uint8_t sum(const uint8_t* p, size_t n) {
 }
 
 void putFloat(uint8_t* p, float value) {
-  value = roundf(value * 100.0f) / 100.0f + 0.0f;  // Ek-7: two decimals; +0 turns -0 into 0
+  value = roundf(value * 100.0f) / 100.0f + 0.0f;  // required: two decimals; +0 turns -0 into 0
   uint32_t u;
   memcpy(&u, &value, 4);
   p[0] = u >> 24;

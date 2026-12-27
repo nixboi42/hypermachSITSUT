@@ -1,12 +1,13 @@
 /*
- * Hypermach Roket Takımı - Özgün UKB, Ek-7 SİT/SUT testi
+ * Hypermach Roket Takımı - Özgün UKB SİT/SUT testi
+ * For the TEKNOFEST 2026 Rocket Competition Ö-UKB requirements
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  * Copyright (C) 2026 Kerem Gürevin
  *
  * Settings:           Config.h
  * Sensors, pyros:     Sensors.*, Pyros.h
- * Ek-7 and recovery:  src/ek7/  (no Arduino code, can be copied into other firmware)
+ * Tests and recovery: src/ek7/  (no Arduino code, can be copied into other firmware)
  */
 #include "Config.h"
 #include "Pyros.h"

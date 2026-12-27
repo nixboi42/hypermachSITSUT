@@ -4,7 +4,8 @@
 
 namespace ek7 {
 
-// One set of measurements, in the units and body axes of Ek-7 (section 1.2, Tablo 2).
+// One set of measurements, in the units and body axes of the TEKNOFEST 2026 Rocket Competition
+// Ö-UKB requirements (section 1.2, Tablo 2).
 // Body axes: +X towards the nose, +Y right, +Z completes the right-handed set.
 // Both the real sensors and the synthetic SUT packets are turned into this struct,
 // so the flight algorithm never knows where the data came from.

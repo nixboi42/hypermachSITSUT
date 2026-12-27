@@ -1,7 +1,8 @@
 # Hypermach Ö-UKB: SİT / SUT
 
-Flight computer firmware for the TEKNOFEST rocket tests in Ek-7. Runs on a Raspberry Pi Pico with
-an MPU6050 (motion) and a BME280 (pressure), and talks to the test device over RS232 (MAX3232).
+Flight computer firmware for the tests in the TEKNOFEST 2026 Rocket Competition Ö-UKB requirements
+(annex "Ek-7", which is why the code uses the name `ek7`). Runs on a Raspberry Pi Pico with an
+MPU6050 (motion) and a BME280 (pressure), and talks to the test device over RS232 (MAX3232).
 
 ## What it does
 
@@ -81,7 +82,8 @@ node run.js path/to/OEUKB_SITSUT.ino.bin 15 14
 - Tested in simulation only. Test with the real board and the TEKNOFEST software before the finals.
 - Outside SUT the parachutes stay off unless `FLY_IN_NORMAL_MODE` is turned on.
 - Açı X (roll) drifts slowly, because it comes from the gyro alone.
-- [docs/EK7_NOTES.md](docs/EK7_NOTES.md) lists where Ek-7, the old code and the hardware disagree.
+- [docs/REQUIREMENTS_NOTES.md](docs/REQUIREMENTS_NOTES.md) lists where the requirements, the old code
+  and the hardware disagree.
 - `legacy/` holds the 2026-04-10 version unchanged.
 
 ## License

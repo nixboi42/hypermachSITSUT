@@ -1,18 +1,20 @@
-# Where Ek-7, the old code and the hardware disagree
+# Where the requirements, the old code and the hardware disagree
+
+"Requirements" means the TEKNOFEST 2026 Rocket Competition Ö-UKB requirements.
 
 "Old" is `legacy/20260410_Pico_OEUKB_Final`. "Bench" means the compiled firmware was run on the
 emulator in `test/emulator`. Nothing here was measured on real hardware.
 
 ## Kept from the old version
 
-| Topic | Ek-7 | Code |
+| Topic | Requirements | Code |
 |---|---|---|
 | Float byte order | Text says big-endian; the sample C code in section 4 copies memory order, which is little-endian on a Pico | Big-endian, unchanged |
 | Outgoing checksum | Tablo 6 shows `AA 14 00` with checksum `1A`; the section 3 byte sum is `BE` | Byte sum including the header, unchanged |
 | Command checksum | Tablo 1 shows `8C 8E 90`; the byte sums are `CA CC CE` | Both accepted |
 | Incoming SUT checksum | Section 3 | Old code never checked it. Now counted, not enforced (`REJECT_BAD_CHECKSUM`) |
 
-## Old code against Ek-7, now fixed
+## Old code against the requirements, now fixed
 
 | Topic | Old behaviour | Now |
 |---|---|---|
@@ -39,12 +41,12 @@ Items 1-3 are marked `PLACEHOLDER` in `Config.h`. Only the team can answer them.
 1. **Pyro pins.** 30 and 31 are not GPIOs on a standard Pico (0-29).
 2. **Motor lockout time.** `motorLockoutMs = 4000` is a placeholder.
 3. **Sensor orientation.** `imuToBody` assumes the MPU6050 Z axis points at the nose.
-4. **Zero of Açı Y/Z.** Assumed 0° = nose up. Ek-7 does not say. If the test device uses 90° for
+4. **Zero of Açı Y/Z.** Assumed 0° = nose up. The requirements do not say. If the test device uses 90° for
    vertical, bit 3 will be wrong; no parachute decision depends on it.
-5. **After the 1 s data timeout** Ek-7 asks for a safe end of the test but also for status packets
+5. **After the 1 s data timeout** the requirements ask for a safe end of the test but also for status packets
    until Durdur. The code switches the pyros off and keeps sending.
 
-## Mistakes inside Ek-7
+## Mistakes inside the requirements
 
 - Tablo 3 and 4 number the last bytes 32, 33, 34. The packet has 36 bytes.
 - Figure numbers in the text are one lower than in the captions.

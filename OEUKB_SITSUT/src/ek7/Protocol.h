@@ -6,7 +6,8 @@
 
 #include "Sample.h"
 
-// Ek-7 RS232 packets: building and parsing. No Arduino dependency.
+// RS232 packets of the TEKNOFEST 2026 Rocket Competition Ö-UKB requirements: building and
+// parsing. No Arduino dependency.
 //
 // Wire format, proven against the test device in the 2026-04-10 version. Do not change it:
 //   floats    big-endian (most significant byte first)

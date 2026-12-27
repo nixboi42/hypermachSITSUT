@@ -7,7 +7,7 @@
 #include "src/ek7/Attitude.h"
 #include "src/ek7/Filters.h"
 
-// MPU6050 + BME280. Produces an ek7::Sample in Ek-7 units and body axes at 50 Hz.
+// MPU6050 + BME280. Produces an ek7::Sample in the required units and body axes at 50 Hz.
 // To use other sensors, replace this class; nothing else depends on the hardware.
 class Sensors {
  public:

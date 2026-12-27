@@ -26,7 +26,7 @@
 constexpr uint8_t BME280_ADDRESS_USED = 0x76;
 constexpr uint8_t MPU6050_ADDRESS_USED = 0x68;
 
-// PLACEHOLDER. How the MPU6050 sits in the rocket. Input: sensor axes. Output: Ek-7 body axes
+// PLACEHOLDER. How the MPU6050 sits in the rocket. Input: sensor axes. Output: rocket body axes
 // (+X nose, +Y right). Default: sensor Z points at the nose, as the old launch check assumed.
 // Check: with the nose straight up, SIT "İvme X" must read about +9.8 and Y, Z about 0.
 inline void imuToBody(float x, float y, float z, float& bodyX, float& bodyY, float& bodyZ) {
